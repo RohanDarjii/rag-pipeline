@@ -8,6 +8,7 @@ export async function loadDocument(filePath) {
     }
     catch (error) {
         console.error(`Error loading document from ${filePath}:`, error);
+        throw error;
     }
 
 }

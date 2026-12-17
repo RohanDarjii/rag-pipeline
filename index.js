@@ -1,7 +1,12 @@
 import { loadDocument } from "./documentloader.js";
 import { chunkDocument } from "./chuncking.js";
 import { generateEmbedding } from "./embedding.js";
-const data = await loadDocument('/Users/rohandarji/rag-pipeline/docs/sample.txt');
+import { createCollection, storeEmbeddings } from "./vectorstore.js";
+const data = await loadDocument(new URL("../docs/sample.txt", import.meta.url));
 const chunks = chunkDocument(data);
+await createCollection();
+console.log("Collection ready.");
 const embeddings = await generateEmbedding(chunks);
-console.log(embeddings);
+console.log(`Generated ${embeddings.length} embeddings.`);
+await storeEmbeddings(chunks, embeddings);
+console.log("Embeddings stored in Qdrant collection.");
