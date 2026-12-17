@@ -1,8 +1,2 @@
-export function chunkDocument(text){
-    const chunks = text
-    .trim()
-    .split("\n\n")
-    .map(chunk => chunk.trim())
-    .filter(chunk => chunk.length > 0);
-    return chunks;
-}
+import { chunkDocument as chunk } from './src/ingestion/chunking.js';
+export const chunkDocument = (text, options) => chunk(text, options).map(c => c.text);

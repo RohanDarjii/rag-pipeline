@@ -1,12 +1,4 @@
-import { loadDocument } from "./documentloader.js";
-import { chunkDocument } from "./chuncking.js";
-import { generateEmbedding } from "./embedding.js";
-import { createCollection, storeEmbeddings } from "./vectorstore.js";
-const data = await loadDocument(new URL("../docs/sample.txt", import.meta.url));
-const chunks = chunkDocument(data);
-await createCollection();
-console.log("Collection ready.");
-const embeddings = await generateEmbedding(chunks);
-console.log(`Generated ${embeddings.length} embeddings.`);
-await storeEmbeddings(chunks, embeddings);
-console.log("Embeddings stored in Qdrant collection.");
+import { ask } from './src/pipelines/rag.pipeline.js';
+const question = process.argv.slice(2).join(' ');
+try { console.log(JSON.stringify(await ask(question), null, 2)); }
+catch (error) { console.error(error.message); process.exitCode = 1; }
